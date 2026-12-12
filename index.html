@@ -1,166 +1,103 @@
-
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DELTA FORCE HUB</title>
-<style>
-*{box-sizing:border-box}
-body{
- margin:0;background:#080f1d;color:#e8f1ff;
- font-family:Arial,"Noto Sans TC",sans-serif;
-}
-header{
- padding:24px 18px;background:linear-gradient(135deg,#102c50,#07101e);
- border-bottom:1px solid #24476c;
-}
-.logo{font-size:23px;font-weight:bold;letter-spacing:2px;color:#62b9ff}
-.sub{font-size:12px;color:#91a9c4;margin-top:6px}
-nav{
- display:flex;overflow-x:auto;gap:9px;padding:12px;
- background:#0c1728;position:sticky;top:0;z-index:2;
-}
-nav a{
- color:#b8d5f5;text-decoration:none;white-space:nowrap;
- padding:9px 13px;border:1px solid #29415d;border-radius:8px;
- font-size:13px;
-}
-main{padding:15px;max-width:850px;margin:auto}
-section{
- background:#101e31;border:1px solid #263e5a;
- border-radius:13px;padding:17px;margin-bottom:15px;
-}
-h2{font-size:17px;margin:0 0 13px;color:#78c4ff}
-h3{font-size:14px;color:#b8d5f5}
-p{font-size:13px;color:#a8bad0;line-height:1.7}
-.stat{
- background:#0a1525;padding:14px;border-radius:9px;
- border:1px solid #263d58;
-}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.big{font-size:22px;font-weight:bold;color:#69c5ff;margin-top:7px}
-button{
- background:#1766a6;color:white;border:0;border-radius:8px;
- padding:11px 15px;font-size:14px;cursor:pointer;
-}
-input{
- width:100%;padding:12px;background:#091525;color:white;
- border:1px solid #38516e;border-radius:8px;margin:7px 0 13px;
- font-size:15px;
-}
-.result{font-size:20px;color:#69c5ff;font-weight:bold}
-a.link{color:#75c5ff}
-footer{text-align:center;color:#657d99;font-size:12px;padding:25px}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071426">
+  <title>DELTA FORCE HUB｜三角洲總部</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <header class="topbar">
+    <div class="brand">DELTA <span>FORCE</span> HUB</div>
+    <div class="status">● 戰術終端 ONLINE</div>
+  </header>
 
-<header>
- <div class="logo">DELTA FORCE HUB</div>
- <div class="sub">PERSONAL TACTICAL GAMING CENTER</div>
- <p>三角洲行動・個人工具總部</p>
-</header>
+  <main>
+    <section class="hero">
+      <p class="eyebrow">TAIWAN PLAYER COMMAND CENTER</p>
+      <h1>三角洲<span>總部</span></h1>
+      <p>你的戰場資訊、行情與個人戰績控制中心。</p>
+    </section>
 
-<nav>
- <a href="#home">總覽</a>
- <a href="#market">市場行情</a>
- <a href="#timer">倒數計時</a>
- <a href="#calculator">收益計算</a>
- <a href="#news">更新情報</a>
-</nav>
+    <nav class="nav" aria-label="主要功能">
+      <a href="#overview">總覽</a>
+      <a href="#market">市場</a>
+      <a href="#intel">情報</a>
+      <a href="#player">玩家</a>
+      <a href="#tools">工具</a>
+    </nav>
 
-<main>
-<section id="home">
- <h2>作戰總覽 / DASHBOARD</h2>
- <div class="grid">
-  <div class="stat">
-   <div>平台</div>
-   <div class="big">TW</div>
-  </div>
-  <div class="stat">
-   <div>網站版本</div>
-   <div class="big">V1.0</div>
-  </div>
- </div>
- <p>歡迎來到你的三角洲行動個人工具站。</p>
-</section>
+    <section id="overview" class="panel">
+      <h2>指揮中心 / OVERVIEW</h2>
+      <div class="stats">
+        <div class="stat"><small>市場紀錄</small><strong id="marketCount">0</strong></div>
+        <div class="stat"><small>戰績場次</small><strong id="matchCount">0</strong></div>
+        <div class="stat"><small>累計淨收益</small><strong id="totalProfit">0</strong></div>
+      </div>
+      <p class="muted">歡迎回到三角洲總部。選擇下方功能開始使用。</p>
+    </section>
 
-<section id="market">
- <h2>市場行情 / MARKET</h2>
- <div class="stat">
-  <div>目前市場：台灣 TW</div>
-  <div class="big">等待資料來源</div>
-  <p>尚未連接可靠的遊戲物價 API，因此不會顯示虛構價格。</p>
- </div>
- <p>未來可加入即時價格、歷史價格及行情圖表。</p>
-</section>
+    <section id="market" class="panel">
+      <h2>市場中心 / MARKET</h2>
+      <p class="muted">台灣市場手動行情紀錄，不代表即時官方價格。</p>
+      <form id="marketForm">
+        <label>物品名稱<input id="itemName" required placeholder="例如：高價值物資"></label>
+        <label>市場價格<input id="itemPrice" type="number" min="0" required placeholder="輸入價格"></label>
+        <button type="submit">新增價格紀錄</button>
+      </form>
+      <div id="marketList" class="records"></div>
+      <button id="exportMarket" class="secondary">匯出市場 CSV</button>
+    </section>
 
-<section id="timer">
- <h2>倒數計時器 / COUNTDOWN</h2>
- <p>設定你想倒數的日期與時間：</p>
- <input type="datetime-local" id="target">
- <div class="stat">
-  <div id="countdown" class="big">尚未設定</div>
- </div>
- <p>計時會自動更新至秒。</p>
-</section>
+    <section id="intel" class="panel">
+      <h2>情報中心 / INTELLIGENCE</h2>
+      <p class="muted">官方資訊入口，公告內容請以官方發布為準。</p>
+      <div class="links">
+        <a href="https://www.playdeltaforce.com/" target="_blank" rel="noopener">官方網站 ↗</a>
+        <a href="https://www.facebook.com/DeltaForceGame/" target="_blank" rel="noopener">官方 Facebook ↗</a>
+        <a href="https://www.youtube.com/@DeltaForceGame" target="_blank" rel="noopener">官方 YouTube ↗</a>
+      </div>
+    </section>
 
-<section id="calculator">
- <h2>撤離收益計算機 / PROFIT</h2>
- <label>帶入物資價值</label>
- <input type="number" id="cost" placeholder="輸入成本">
- <label>撤離總價值</label>
- <input type="number" id="value" placeholder="輸入撤離價值">
- <label>其他費用</label>
- <input type="number" id="fee" placeholder="輸入費用" value="0">
- <button onclick="calculate()">計算收益</button>
- <div class="stat" style="margin-top:12px">
-  <p>預估淨收益</p>
-  <div id="profit" class="result">0</div>
- </div>
-</section>
+    <section id="player" class="panel">
+      <h2>玩家中心 / PLAYER</h2>
+      <form id="matchForm">
+        <label>遊戲暱稱<input id="nickname" placeholder="輸入暱稱"></label>
+        <label>玩家 ID（選填）<input id="playerId" placeholder="輸入玩家 ID"></label>
+        <label>本場淨收益<input id="profit" type="number" required placeholder="可輸入負數"></label>
+        <label>撤離結果
+          <select id="result">
+            <option value="成功撤離">成功撤離</option>
+            <option value="未成功撤離">未成功撤離</option>
+          </select>
+        </label>
+        <label>備註<input id="note" placeholder="例如：找到高價值物資"></label>
+        <button type="submit">新增戰績</button>
+      </form>
+      <div id="matchList" class="records"></div>
+      <button id="exportMatches" class="secondary">匯出戰績 CSV</button>
+    </section>
 
-<section id="news">
- <h2>官方更新情報 / NEWS</h2>
- <p>以下為官方資訊入口，公告內容以官方發布為準。</p>
- <p><a class="link" href="https://www.playdeltaforce.com/" target="_blank">三角洲行動官方網站 ↗</a></p>
- <p><a class="link" href="https://www.facebook.com/DeltaForceGame/" target="_blank">官方 Facebook ↗</a></p>
- <p><a class="link" href="https://www.youtube.com/@DeltaForceGame" target="_blank">官方 YouTube ↗</a></p>
- <p>目前尚未接入自動公告同步功能。</p>
-</section>
-</main>
+    <section id="tools" class="panel">
+      <h2>工具中心 / TOOLS</h2>
+      <div class="tool">
+        <h3>撤離收益計算機</h3>
+        <label>帶入成本<input id="cost" type="number" min="0" placeholder="0"></label>
+        <label>撤離總價值<input id="value" type="number" min="0" placeholder="0"></label>
+        <button id="calculate">計算淨收益</button>
+        <p id="calcResult" class="result">等待計算</p>
+      </div>
+      <div class="tool">
+        <h3>倒數計時器</h3>
+        <label>目標日期時間<input id="targetDate" type="datetime-local"></label>
+        <button id="startTimer">開始倒數</button>
+        <p id="countdown" class="result">尚未設定</p>
+      </div>
+    </section>
+  </main>
 
-<footer>
- DELTA FORCE HUB · PERSONAL PROJECT<br>
- 非官方粉絲工具站
-</footer>
-
-<script>
-const target=document.getElementById("target");
-function updateTimer(){
- const output=document.getElementById("countdown");
- if(!target.value){output.textContent="尚未設定";return;}
- const end=new Date(target.value).getTime();
- const diff=end-Date.now();
- if(diff<=0){output.textContent="倒數結束";return;}
- const days=Math.floor(diff/86400000);
- const hours=Math.floor(diff%86400000/3600000);
- const mins=Math.floor(diff%3600000/60000);
- const secs=Math.floor(diff%60000/1000);
- output.textContent=`${days}天 ${hours}時 ${mins}分 ${secs}秒`;
-}
-target.addEventListener("change",updateTimer);
-setInterval(updateTimer,1000);
-
-function calculate(){
- const cost=Number(document.getElementById("cost").value)||0;
- const value=Number(document.getElementById("value").value)||0;
- const fee=Number(document.getElementById("fee").value)||0;
- const profit=value-cost-fee;
- document.getElementById("profit").textContent=
-  profit.toLocaleString("zh-TW");
-}
-</script>
+  <footer>DELTA FORCE HUB · PLAYER EDITION</footer>
+  <script src="app.js"></script>
 </body>
 </html>
