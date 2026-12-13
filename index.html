@@ -1,103 +1,13 @@
-<!DOCTYPE html>
-<html lang="zh-Hant">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#071426">
-  <title>DELTA FORCE HUB｜三角洲總部</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <header class="topbar">
-    <div class="brand">DELTA <span>FORCE</span> HUB</div>
-    <div class="status">● 戰術終端 ONLINE</div>
-  </header>
-
-  <main>
-    <section class="hero">
-      <p class="eyebrow">TAIWAN PLAYER COMMAND CENTER</p>
-      <h1>三角洲<span>總部</span></h1>
-      <p>你的戰場資訊、行情與個人戰績控制中心。</p>
-    </section>
-
-    <nav class="nav" aria-label="主要功能">
-      <a href="#overview">總覽</a>
-      <a href="#market">市場</a>
-      <a href="#intel">情報</a>
-      <a href="#player">玩家</a>
-      <a href="#tools">工具</a>
-    </nav>
-
-    <section id="overview" class="panel">
-      <h2>指揮中心 / OVERVIEW</h2>
-      <div class="stats">
-        <div class="stat"><small>市場紀錄</small><strong id="marketCount">0</strong></div>
-        <div class="stat"><small>戰績場次</small><strong id="matchCount">0</strong></div>
-        <div class="stat"><small>累計淨收益</small><strong id="totalProfit">0</strong></div>
-      </div>
-      <p class="muted">歡迎回到三角洲總部。選擇下方功能開始使用。</p>
-    </section>
-
-    <section id="market" class="panel">
-      <h2>市場中心 / MARKET</h2>
-      <p class="muted">台灣市場手動行情紀錄，不代表即時官方價格。</p>
-      <form id="marketForm">
-        <label>物品名稱<input id="itemName" required placeholder="例如：高價值物資"></label>
-        <label>市場價格<input id="itemPrice" type="number" min="0" required placeholder="輸入價格"></label>
-        <button type="submit">新增價格紀錄</button>
-      </form>
-      <div id="marketList" class="records"></div>
-      <button id="exportMarket" class="secondary">匯出市場 CSV</button>
-    </section>
-
-    <section id="intel" class="panel">
-      <h2>情報中心 / INTELLIGENCE</h2>
-      <p class="muted">官方資訊入口，公告內容請以官方發布為準。</p>
-      <div class="links">
-        <a href="https://www.playdeltaforce.com/" target="_blank" rel="noopener">官方網站 ↗</a>
-        <a href="https://www.facebook.com/DeltaForceGame/" target="_blank" rel="noopener">官方 Facebook ↗</a>
-        <a href="https://www.youtube.com/@DeltaForceGame" target="_blank" rel="noopener">官方 YouTube ↗</a>
-      </div>
-    </section>
-
-    <section id="player" class="panel">
-      <h2>玩家中心 / PLAYER</h2>
-      <form id="matchForm">
-        <label>遊戲暱稱<input id="nickname" placeholder="輸入暱稱"></label>
-        <label>玩家 ID（選填）<input id="playerId" placeholder="輸入玩家 ID"></label>
-        <label>本場淨收益<input id="profit" type="number" required placeholder="可輸入負數"></label>
-        <label>撤離結果
-          <select id="result">
-            <option value="成功撤離">成功撤離</option>
-            <option value="未成功撤離">未成功撤離</option>
-          </select>
-        </label>
-        <label>備註<input id="note" placeholder="例如：找到高價值物資"></label>
-        <button type="submit">新增戰績</button>
-      </form>
-      <div id="matchList" class="records"></div>
-      <button id="exportMatches" class="secondary">匯出戰績 CSV</button>
-    </section>
-
-    <section id="tools" class="panel">
-      <h2>工具中心 / TOOLS</h2>
-      <div class="tool">
-        <h3>撤離收益計算機</h3>
-        <label>帶入成本<input id="cost" type="number" min="0" placeholder="0"></label>
-        <label>撤離總價值<input id="value" type="number" min="0" placeholder="0"></label>
-        <button id="calculate">計算淨收益</button>
-        <p id="calcResult" class="result">等待計算</p>
-      </div>
-      <div class="tool">
-        <h3>倒數計時器</h3>
-        <label>目標日期時間<input id="targetDate" type="datetime-local"></label>
-        <button id="startTimer">開始倒數</button>
-        <p id="countdown" class="result">尚未設定</p>
-      </div>
-    </section>
-  </main>
-
-  <footer>DELTA FORCE HUB · PLAYER EDITION</footer>
-  <script src="app.js"></script>
-</body>
-</html>
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#071426"><title>三角洲總部 2.0</title><link rel="stylesheet" href="style.css"></head>
+<body><header class="top"><a class="brand" href="#">DELTA FORCE <b>HUB 2.0</b></a><span class="live">● 個人戰術終端</span></header>
+<main><section class="hero"><p class="eyebrow">TAIWAN PLAYER COMMAND CENTER</p><h1>三角洲<span>總部</span></h1><p>情報、探索、玩家數據與實用工具，集中管理。</p><div class="hero-meta"><span>版本 2.0</span><span>資料時間：<b id="now"></b></span><span>本機資料儲存</span></div></section>
+<nav class="nav"><a href="#overview">總覽</a><a href="#intel">情報中心</a><a href="#explore">探索中心</a><a href="#collection">收藏中心</a><a href="#player">玩家中心</a><a href="#tools">工具中心</a><a href="#fun">娛樂中心</a></nav>
+<section id="overview" class="panel"><div class="section-head"><div><p class="eyebrow">COMMAND</p><h2>指揮總覽</h2></div><span class="tag">LOCAL DATA</span></div><div class="stats"><article><small>公告紀錄</small><strong id="sIntel">0</strong></article><article><small>任務追蹤</small><strong id="sTasks">0</strong></article><article><small>收藏完成</small><strong id="sCollect">0%</strong></article><article><small>戰績場次</small><strong id="sMatches">0</strong></article></div><div class="quick"><a href="#intel">＋ 登錄公告</a><a href="#explore">＋ 新增任務</a><a href="#player">＋ 記錄戰局</a><a href="#tools">開啟工具</a></div><p class="notice">資料說明：本網站不會假裝連接遊戲帳號或官方即時資料。尚未取得可驗證來源的內容會標示待核實；手動輸入的資料只保存在目前瀏覽器。</p></section>
+<section id="intel" class="panel"><div class="section-head"><div><p class="eyebrow">INTELLIGENCE</p><h2>情報中心</h2></div><span class="tag">官方優先</span></div><div class="links"><a target="_blank" rel="noopener" href="https://www.playdeltaforce.com/">官方網站 ↗</a><a target="_blank" rel="noopener" href="https://www.facebook.com/DeltaForceGame/">官方 Facebook ↗</a><a target="_blank" rel="noopener" href="https://www.youtube.com/@DeltaForceGame">官方 YouTube ↗</a></div><p class="muted">目前未連接可驗證的官方公告 API。可將公告連結與摘要登錄在下方，並標記來源和適用平台。</p><form id="intelForm" class="form-grid"><label>公告標題<input id="iTitle" required placeholder="公告名稱"></label><label>來源類型<select id="iSource"><option>官方</option><option>社群補充</option></select></label><label>發布日期<input id="iDate" type="date"></label><label>適用平台<select id="iPlatform"><option>手機</option><option>PC</option><option>全平台</option><option>待確認</option></select></label><label class="wide">公告連結<input id="iUrl" type="url" placeholder="https://"></label><label class="wide">重點摘要<textarea id="iSummary" rows="2" placeholder="整理公告重點"></textarea></label><button>新增情報</button></form><div id="intelList" class="records"></div></section>
+<section id="explore" class="panel"><div class="section-head"><div><p class="eyebrow">EXPLORE</p><h2>探索中心</h2></div><span class="tag">任務・地圖・百科</span></div><div class="subpanel"><h3>賽季任務追蹤</h3><form id="taskForm" class="form-grid"><label>任務名稱<input id="tName" required placeholder="任務名稱"></label><label>任務類型<select id="tType"><option>賽季任務</option><option>活動</option><option>每週任務</option><option>個人目標</option></select></label><label>截止日期<input id="tDue" type="date"></label><label>狀態<select id="tStatus"><option>未開始</option><option>進行中</option><option>已完成</option></select></label><button>新增任務</button></form><div id="taskList" class="records"></div></div><div class="subpanel"><h3>互動地圖資料區</h3><p class="muted">地圖底圖與點位資料尚未取得可核實的授權／官方來源，因此暫不放置虛構點位。先提供官方入口，後續可加入經確認的地圖圖層。</p><div class="map-placeholder"><span>MAP DATA</span><b>地圖資料待接入</b><small>不顯示未核實的撤離點、物資點或路線</small></div><div class="links"><a target="_blank" rel="noopener" href="https://www.playdeltaforce.com/">查看官方資訊 ↗</a></div></div><div class="subpanel"><h3>Wiki / 圖鑑筆記</h3><form id="wikiForm" class="form-grid"><label>條目名稱<input id="wName" required placeholder="物品、地圖或系統名稱"></label><label>分類<select id="wCategory"><option>物品圖鑑</option><option>地圖筆記</option><option>遊戲機制</option><option>其他</option></select></label><label class="wide">內容<textarea id="wContent" rows="3" placeholder="記錄已核實的資訊或個人筆記"></textarea></label><button>新增條目</button></form><div id="wikiList" class="records"></div></div></section>
+<section id="collection" class="panel"><div class="section-head"><div><p class="eyebrow">COLLECTION</p><h2>收藏進度</h2></div><span class="tag">自訂清單</span></div><div class="progress"><div><span>完成進度</span><b id="progressText">0%</b></div><div class="bar"><i id="progressBar"></i></div></div><form id="collectionForm" class="inline-form"><input id="cName" required placeholder="新增收藏項目"><button>加入清單</button></form><div id="collectionList" class="records"></div></section>
+<section id="player" class="panel"><div class="section-head"><div><p class="eyebrow">PLAYER DATA</p><h2>玩家中心</h2></div><span class="tag">手動紀錄</span></div><p class="muted">不會登入或讀取你的遊戲帳號。請自行輸入戰局結果，分析只根據你登錄的資料。</p><form id="matchForm" class="form-grid"><label>模式／地圖<input id="mMap" placeholder="例如：烽火地帶・航天基地"></label><label>本場淨收益<input id="mProfit" type="number" required placeholder="可填負數"></label><label>撤離結果<select id="mResult"><option>成功撤離</option><option>未成功撤離</option></select></label><label>備註<input id="mNote" placeholder="簡短紀錄"></label><button>新增戰局</button></form><div class="stats"><article><small>累計淨收益</small><strong id="pTotal">0</strong></article><article><small>平均每場</small><strong id="pAvg">0</strong></article><article><small>撤離率</small><strong id="pRate">0%</strong></article><article><small>紀錄場次</small><strong id="pCount">0</strong></article></div><div id="profitChart" class="chart"></div><div id="matchList" class="records"></div><button id="exportMatches" class="secondary" type="button">匯出戰績 CSV</button></section>
+<section id="tools" class="panel"><div class="section-head"><div><p class="eyebrow">TOOLS</p><h2>工具中心</h2></div><span class="tag">計算・倒數・備份</span></div><div class="tool-grid"><div class="subpanel"><h3>收益計算機</h3><label>帶入成本<input id="cost" type="number" min="0" placeholder="0"></label><label>撤離總價值<input id="value" type="number" min="0" placeholder="0"></label><button id="calculate" type="button">計算淨收益</button><p id="calcResult" class="result">等待輸入</p></div><div class="subpanel"><h3>活動倒數</h3><label>目標日期時間<input id="targetDate" type="datetime-local"></label><button id="startTimer" type="button">開始倒數</button><p id="countdown" class="result">尚未設定</p></div><div class="subpanel"><h3>資料備份</h3><p class="muted">將任務、公告、筆記、收藏與戰績匯出成 JSON。請妥善保存備份檔。</p><button id="backup" type="button">匯出完整備份</button><label class="file-label">匯入備份<input id="restore" type="file" accept="application/json"></label><p id="backupStatus" class="muted"></p></div></div></section>
+<section id="fun" class="panel"><div class="section-head"><div><p class="eyebrow">RECREATION</p><h2>娛樂中心</h2></div><span class="tag">休息一下</span></div><div class="subpanel"><h3>記憶配對</h3><p class="muted">翻開卡片，找出相同圖案。配對完成即可重玩。</p><div id="memoryGame" class="memory"></div><p id="gameStatus" class="result">已配對 0 / 6</p><button id="restartGame" type="button">重新開始</button></div></section>
+</main><footer>DELTA FORCE HUB 2.0 · 非官方玩家工具 · 資料以官方公告為準</footer><script src="app.js"></script></body></html>
