@@ -1,191 +1,21 @@
-const $ = id => document.getElementById(id);
-
-const getData = key => {
-  try {
-    return JSON.parse(localStorage.getItem(key)) || [];
-  } catch {
-    return [];
-  }
-};
-
-const saveData = (key, data) => {
-  localStorage.setItem(key, JSON.stringify(data));
-};
-
-let market = getData("dfh_market");
-let matches = getData("dfh_matches");
-let timerInterval = null;
-
-function renderMarket() {
-  $("marketCount").textContent = market.length;
-
-  $("marketList").innerHTML = market.map((item, index) => `
-    <div class="record">
-      <strong>${escapeHTML(item.name)}</strong>
-      <div>${Number(item.price).toLocaleString("zh-TW")} 點券</div>
-      <small>${escapeHTML(item.date)}</small>
-      <button class="secondary" onclick="deleteMarket(${index})">刪除</button>
-    </div>
-  `).join("") || '<p class="muted">尚無價格紀錄</p>';
-}
-
-function renderMatches() {
-  $("matchCount").textContent = matches.length;
-
-  const total = matches.reduce((sum, item) => sum + Number(item.profit), 0);
-  $("totalProfit").textContent = total.toLocaleString("zh-TW");
-
-  $("matchList").innerHTML = matches.map((item, index) => `
-    <div class="record">
-      <strong>${escapeHTML(item.result)}</strong>
-      <div>淨收益：${Number(item.profit).toLocaleString("zh-TW")}</div>
-      <div>玩家：${escapeHTML(item.nickname || "未填寫")}</div>
-      <div>備註：${escapeHTML(item.note || "無")}</div>
-      <small>${escapeHTML(item.date)}</small>
-      <button class="secondary" onclick="deleteMatch(${index})">刪除</button>
-    </div>
-  `).join("") || '<p class="muted">尚無戰績紀錄</p>';
-}
-
-function escapeHTML(value) {
-  return String(value).replace(/[&<>"']/g, char => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
-  })[char]);
-}
-
-$("marketForm").addEventListener("submit", event => {
-  event.preventDefault();
-
-  market.unshift({
-    name: $("itemName").value.trim(),
-    price: Number($("itemPrice").value),
-    date: new Date().toLocaleString("zh-TW")
-  });
-
-  saveData("dfh_market", market);
-  $("marketForm").reset();
-  renderMarket();
-});
-
-$("matchForm").addEventListener("submit", event => {
-  event.preventDefault();
-
-  matches.unshift({
-    nickname: $("nickname").value.trim(),
-    playerId: $("playerId").value.trim(),
-    profit: Number($("profit").value),
-    result: $("result").value,
-    note: $("note").value.trim(),
-    date: new Date().toLocaleString("zh-TW")
-  });
-
-  saveData("dfh_matches", matches);
-  $("matchForm").reset();
-  renderMatches();
-});
-
-function deleteMarket(index) {
-  if (!confirm("確定刪除這筆價格紀錄？")) return;
-  market.splice(index, 1);
-  saveData("dfh_market", market);
-  renderMarket();
-}
-
-function deleteMatch(index) {
-  if (!confirm("確定刪除這筆戰績？")) return;
-  matches.splice(index, 1);
-  saveData("dfh_matches", matches);
-  renderMatches();
-}
-
-function exportCSV(filename, rows) {
-  const csv = "\uFEFF" + rows.map(row =>
-    row.map(value => `"${String(value ?? "").replace(/"/g, '""')}"`).join(",")
-  ).join("\r\n");
-
-  const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement("a");
-
-  link.href = url;
-  link.download = filename;
-  link.click();
-
-  URL.revokeObjectURL(url);
-}
-
-$("exportMarket").addEventListener("click", () => {
-  exportCSV("三角洲市場紀錄.csv", [
-    ["物品名稱", "價格", "紀錄時間"],
-    ...market.map(item => [item.name, item.price, item.date])
-  ]);
-});
-
-$("exportMatches").addEventListener("click", () => {
-  exportCSV("三角洲戰績.csv", [
-    ["暱稱", "玩家ID", "淨收益", "撤離結果", "備註", "時間"],
-    ...matches.map(item => [
-      item.nickname, item.playerId, item.profit,
-      item.result, item.note, item.date
-    ])
-  ]);
-});
-
-$("calculate").addEventListener("click", () => {
-  const cost = Number($("cost").value);
-  const value = Number($("value").value);
-
-  if ($("cost").value === "" || $("value").value === "") {
-    $("calcResult").textContent = "請輸入成本和撤離價值";
-    return;
-  }
-
-  const profit = value - cost;
-
-  $("calcResult").textContent =
-    `淨收益：${profit.toLocaleString("zh-TW")}`;
-});
-
-$("startTimer").addEventListener("click", () => {
-  const target = new Date($("targetDate").value).getTime();
-
-  if (!$("targetDate").value || !Number.isFinite(target)) {
-    $("countdown").textContent = "請選擇有效日期和時間";
-    return;
-  }
-
-  if (target <= Date.now()) {
-    $("countdown").textContent = "目標時間已經到了";
-    return;
-  }
-
-  clearInterval(timerInterval);
-
-  function updateTimer() {
-    const remaining = target - Date.now();
-
-    if (remaining <= 0) {
-      $("countdown").textContent = "倒數結束！";
-      clearInterval(timerInterval);
-      return;
-    }
-
-    const days = Math.floor(remaining / 86400000);
-    const hours = Math.floor((remaining % 86400000) / 3600000);
-    const minutes = Math.floor((remaining % 3600000) / 60000);
-    const seconds = Math.floor((remaining % 60000) / 1000);
-
-    $("countdown").textContent =
-      `${days} 天 ${hours} 小時 ${minutes} 分 ${seconds} 秒`;
-  }
-
-  updateTimer();
-  timerInterval = setInterval(updateTimer, 1000);
-});
-
-renderMarket();
-renderMatches();
+const $=id=>document.getElementById(id);const keys=["intel","tasks","wiki","collection","matches"];const read=k=>{try{return JSON.parse(localStorage.getItem("dfh2_"+k))||[]}catch{return[]}};const save=(k,v)=>localStorage.setItem("dfh2_"+k,JSON.stringify(v));const data=Object.fromEntries(keys.map(k=>[k,read(k)]));const stamp=()=>new Date().toLocaleString("zh-TW");const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));const empty="尚無紀錄";function card(title,body,meta="",url=""){return '<div class="record"><b>'+esc(title)+'</b><div>'+body+'</div>'+(url?'<div><a href="'+esc(url)+'" target="_blank" rel="noopener">開啟來源 ↗</a></div>':"")+'<small>'+esc(meta)+'</small></div>'}function del(k,i){data[k].splice(i,1);save(k,data[k]);render()}function list(k,fn){$(k+"List").innerHTML=data[k].map((x,i)=>fn(x,i)).join("")||'<p class="muted">'+empty+'</p>'}
+function render(){ $("sIntel").textContent=data.intel.length;$("sTasks").textContent=data.tasks.filter(x=>x.status!=="已完成").length;$("sMatches").textContent=data.matches.length;const done=data.collection.filter(x=>x.done).length;const pct=data.collection.length?Math.round(done/data.collection.length*100):0;$("sCollect").textContent=pct+"%";$("progressText").textContent=pct+"%";$("progressBar").style.width=pct+"%";
+list("intel",(x,i)=>card(x.title,esc(x.source)+" · "+esc(x.platform)+"<p>"+esc(x.summary)+"</p>",(x.date||"日期未填")+" · 登錄 "+esc(x.added)+(x.url?"":" · 無來源連結"),x.url).replace('class="record"','class="record"')+'<button class="secondary" onclick="del(\'intel\','+i+')">刪除</button>');
+list("tasks",(x,i)=>'<div class="record"><b>'+esc(x.name)+'</b><div>'+esc(x.type)+' · '+esc(x.status)+' · 截止 '+esc(x.due||"未設定")+'</div><select aria-label="任務狀態" onchange="setTask('+i+',this.value)"><option '+(x.status==="未開始"?"selected":"") +'>未開始</option><option '+(x.status==="進行中"?"selected":"") +'>進行中</option><option '+(x.status==="已完成"?"selected":"") +'>已完成</option></select><button class="secondary" onclick="del(\'tasks\','+i+')">刪除</button></div>');
+list("wiki",(x,i)=>card(x.name,"<p>"+esc(x.category)+"</p>"+esc(x.content),x.added)+'<button class="secondary" onclick="del(\'wiki\','+i+')">刪除</button>');
+$("collectionList").innerHTML=data.collection.map((x,i)=>'<div class="record"><label><input type="checkbox" '+(x.done?"checked":"")+' onchange="toggleCollection('+i+',this.checked)" style="display:inline;width:auto;margin-right:9px">'+esc(x.name)+'</label><button class="secondary" onclick="del(\'collection\','+i+')">刪除</button></div>').join("")||'<p class="muted">'+empty+'</p>';
+list("match",(x,i)=>card(x.map||"未填地圖","淨收益："+Number(x.profit).toLocaleString("zh-TW")+" · "+esc(x.result)+"<p>"+esc(x.note)+"</p>",x.date)+'<button class="secondary" onclick="del(\'matches\','+i+')">刪除</button>');
+const total=data.matches.reduce((s,x)=>s+Number(x.profit),0),n=data.matches.length,success=data.matches.filter(x=>x.result==="成功撤離").length;$("pTotal").textContent=total.toLocaleString("zh-TW");$("pAvg").textContent=n?Math.round(total/n).toLocaleString("zh-TW"):"0";$("pRate").textContent=n?Math.round(success/n*100)+"%":"0%";$("pCount").textContent=n;
+const recent=data.matches.slice(0,12).reverse();$("profitChart").innerHTML=recent.length?recent.map(x=>'<span style="height:'+Math.max(8,Math.min(100,Math.abs(Number(x.profit))/Math.max(1,...recent.map(y=>Math.abs(Number(y.profit))))*100))+'%"><small>'+esc((x.map||"戰局").slice(0,5))+'</small></span>').join(""):'<small class="muted">新增戰績後顯示收益紀錄圖</small>'}
+window.del=del;window.setTask=(i,v)=>{data.tasks[i].status=v;save("tasks",data.tasks);render()};window.toggleCollection=(i,v)=>{data.collection[i].done=v;save("collection",data.collection);render()};
+$("intelForm").onsubmit=e=>{e.preventDefault();const url=$("iUrl").value.trim();if(url&&!/^https?:\/\//i.test(url)){alert("請輸入有效的 http 或 https 網址");return}data.intel.unshift({title:$("iTitle").value.trim(),source:$("iSource").value,platform:$("iPlatform").value,date:$("iDate").value,summary:$("iSummary").value.trim(),url,added:stamp()});save("intel",data.intel);e.target.reset();render()};
+$("taskForm").onsubmit=e=>{e.preventDefault();data.tasks.unshift({name:$("tName").value.trim(),type:$("tType").value,due:$("tDue").value,status:$("tStatus").value});save("tasks",data.tasks);e.target.reset();render()};
+$("wikiForm").onsubmit=e=>{e.preventDefault();data.wiki.unshift({name:$("wName").value.trim(),category:$("wCategory").value,content:$("wContent").value.trim(),added:stamp()});save("wiki",data.wiki);e.target.reset();render()};
+$("collectionForm").onsubmit=e=>{e.preventDefault();data.collection.unshift({name:$("cName").value.trim(),done:false});save("collection",data.collection);e.target.reset();render()};
+$("matchForm").onsubmit=e=>{e.preventDefault();data.matches.unshift({map:$("mMap").value.trim(),profit:Number($("mProfit").value),result:$("mResult").value,note:$("mNote").value.trim(),date:stamp()});save("matches",data.matches);e.target.reset();render()};
+function csv(name,rows){const content="\uFEFF"+rows.map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\r\n");const a=document.createElement("a"),u=URL.createObjectURL(new Blob([content],{type:"text/csv;charset=utf-8"}));a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}$("exportMatches").onclick=()=>csv("三角洲戰績.csv",[["地圖","淨收益","撤離結果","備註","日期"],...data.matches.map(x=>[x.map,x.profit,x.result,x.note,x.date])]);
+$("calculate").onclick=()=>{if($("cost").value===""||$("value").value===""){$("calcResult").textContent="請輸入成本與撤離價值";return}const n=Number($("value").value)-Number($("cost").value);$("calcResult").textContent="淨收益："+n.toLocaleString("zh-TW")};
+let timer=null;$("startTimer").onclick=()=>{const target=new Date($("targetDate").value).getTime();if(!$("targetDate").value||!Number.isFinite(target)){$("countdown").textContent="請選擇有效日期時間";return}clearInterval(timer);const tick=()=>{let d=target-Date.now();if(d<=0){$("countdown").textContent="倒數結束";clearInterval(timer);return}const days=Math.floor(d/86400000),hours=Math.floor(d%86400000/3600000),mins=Math.floor(d%3600000/60000),secs=Math.floor(d%60000/1000);$("countdown").textContent=days+" 天 "+hours+" 小時 "+mins+" 分 "+secs+" 秒"};tick();timer=setInterval(tick,1000)};
+$("backup").onclick=()=>{const blob=new Blob([JSON.stringify({version:2,exportedAt:stamp(),data},null,2)],{type:"application/json"}),a=document.createElement("a"),u=URL.createObjectURL(blob);a.href=u;a.download="delta-force-hub-backup.json";a.click();URL.revokeObjectURL(u);$("backupStatus").textContent="備份已產生，請妥善保存。"};
+$("restore").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const obj=JSON.parse(await f.text());if(!obj.data||!keys.every(k=>Array.isArray(obj.data[k])))throw Error("格式不符");keys.forEach(k=>{data[k]=obj.data[k];save(k,data[k])});render();$("backupStatus").textContent="匯入完成。"}catch{$("backupStatus").textContent="匯入失敗：檔案格式不正確。"}e.target.value=""};
+const symbols=["🛰️","🎒","🧭","🔋","🗺️","📦"],deck=[...symbols,...symbols];let opened=[],matched=new Set(),lock=false;function shuffle(a){return a.sort(()=>Math.random()-.5)}function game(){opened=[];matched=new Set();lock=false;$("memoryGame").innerHTML=shuffle([...deck]).map((s,i)=>'<button type="button" data-i="'+i+'" aria-label="翻牌">?</button>').join("");$("gameStatus").textContent="已配對 0 / 6";$("memoryGame").querySelectorAll("button").forEach(b=>b.onclick=()=>{const i=Number(b.dataset.i);if(lock||matched.has(i)||opened.includes(i))return;b.textContent=deck[i];b.classList.add("open");opened.push(i);if(opened.length===2){if(deck[opened[0]]===deck[opened[1]]){opened.forEach(j=>{matched.add(j);$("memoryGame").querySelector('[data-i="'+j+'"]').classList.add("done")});opened=[];$("gameStatus").textContent="已配對 "+matched.size/2+" / 6";if(matched.size===12)$("gameStatus").textContent="全部配對成功！"}else{lock=true;setTimeout(()=>{opened.forEach(j=>{const el=$("memoryGame").querySelector('[data-i="'+j+'"]');el.textContent="?";el.classList.remove("open")});opened=[];lock=false},750)}}})}$("restartGame").onclick=game;game();$("now").textContent=stamp();render();
