@@ -1,50 +1,8 @@
 <!doctype html>
-<html lang="zh-Hant">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#071729">
-<meta name="description" content="三角洲總部公告中心，整理更新日期、公告摘要、平台與原始來源。">
-<title>公告中心｜三角洲總部</title>
-<link rel="stylesheet" href="announcement-center.css">
-</head>
-<body>
-<header class="topbar">
-  <a class="brand" href="index.html">DELTA FORCE <b>HUB</b></a>
-  <span class="status">INTELLIGENCE ARCHIVE</span>
-</header>
-<main>
-  <section class="hero">
-    <p class="eyebrow">DELTA FORCE · TAIWAN</p>
-    <h1>更新<span>公告中心</span></h1>
-    <p>把每次更新整理成找得到、看得懂的紀錄。</p>
-    <div class="hero-actions"><a class="primary" href="index.html#intel">前往總部登錄公告 ↗</a><button id="refresh" class="ghost" type="button">重新讀取資料</button></div>
-  </section>
-  <section class="summary-strip" aria-label="公告統計">
-    <article><small>公告總數</small><strong id="totalCount">0</strong></article>
-    <article><small>官方公告</small><strong id="officialCount">0</strong></article>
-    <article><small>社群補充</small><strong id="communityCount">0</strong></article>
-    <article><small>最新發布日期</small><strong id="latestDate">—</strong></article>
-  </section>
-  <section class="toolbar">
-    <label class="search">搜尋公告<input id="searchInput" type="search" placeholder="搜尋標題、摘要或關鍵字…"></label>
-    <div class="filters">
-      <label>來源<select id="sourceFilter"><option value="all">全部來源</option><option value="官方">官方</option><option value="社群補充">社群補充</option></select></label>
-      <label>平台<select id="platformFilter"><option value="all">全部平台</option><option>手機</option><option>PC</option><option>全平台</option><option>待確認</option></select></label>
-      <label>排序<select id="sortOrder"><option value="newest">日期：新到舊</option><option value="oldest">日期：舊到新</option><option value="added">登錄時間：新到舊</option></select></label>
-    </div>
-    <div class="toolbar-bottom"><span id="resultCount" class="muted">顯示 0 筆</span><button id="exportBtn" class="ghost" type="button">匯出公告 JSON</button></div>
-  </section>
-  <section class="archive">
-    <div class="section-title"><div><p class="eyebrow">ARCHIVE</p><h2>公告紀錄</h2></div><span class="pill">來源：三角洲總部情報中心</span></div>
-    <div id="announcementList" class="announcement-list" aria-live="polite"></div>
-    <div id="emptyState" class="empty" hidden><span class="empty-icon">⌕</span><h3>目前找不到公告</h3><p>可以調整搜尋條件，或先到總部情報中心登錄公告。</p><a href="index.html#intel">前往情報中心 ↗</a></div>
-  </section>
-  <section class="source-note">
-    <b>資料說明</b>
-    <p>本頁讀取同一網站「三角洲總部 2.0」情報中心的公告紀錄。發布日期以公告登錄的日期為準；摘要沿用登錄內容，不會自行捏造更新項目。資料仍以官方原始公告為準。</p>
-    <small id="syncTime">尚未讀取</small>
-  </section>
-</main>
-<footer>DELTA FORCE HUB · ANNOUNCEMENT ARCHIVE · 非官方玩家工具</footer>
-<script src="announcement-center.js"></script>
-</body></html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#071729"><meta name="description" content="三角洲行動更新公告清單，整理官方公告日期與更新摘要。"><title>更新公告｜三角洲總部</title><link rel="stylesheet" href="announcement-center.css"></head>
+<body><header class="topbar"><a class="brand" href="index.html">DELTA FORCE <b>HUB</b></a><a class="back" href="index.html">返回總部</a></header>
+<main><section class="hero"><p class="eyebrow">DELTA FORCE · TAIWAN</p><h1>更新<span>公告清單</span></h1><p>官方更新紀錄與重點概括，快速掌握每次版本變動。</p><div class="hero-meta"><span>官方來源：Garena 台灣</span><span id="updatedAt">資料整理日期：讀取中</span></div></section>
+<section class="intro"><div><strong id="totalCount">0</strong><span>則公告</span></div><p>依發布日期由新到舊排列。摘要為重點整理，完整內容請以原始公告為準。</p></section>
+<section class="archive"><div class="section-title"><div><p class="eyebrow">ANNOUNCEMENT ARCHIVE</p><h2>歷史更新公告</h2></div><a class="source-link" href="https://deltaforce.garena.com/zh_tw/news/system" target="_blank" rel="noopener">官方公告列表 ↗</a></div><div id="announcementList" class="announcement-list"><p class="loading">正在讀取公告…</p></div></section>
+<section class="source-note"><b>資料來源</b><p>內容整理自 Garena《三角洲行動》台灣官方公告。此頁只提供日期、標題與摘要，不取代官方公告，也不代表遊戲內即時狀態。</p><a href="https://deltaforce.garena.com/zh_tw/news/system" target="_blank" rel="noopener">前往官方公告網站 ↗</a></section></main>
+<footer>DELTA FORCE HUB · ANNOUNCEMENT ARCHIVE · 非官方玩家整理</footer><script src="announcement-center.js"></script></body></html>
